@@ -1,6 +1,6 @@
 # LCVN Tools
 
-Coleção de ferramentas gratuitas para o dia a dia. A aplicação roda no navegador, e o cronômetro é a primeira ferramenta prevista. A Fase 0 disponibiliza a navegação, o catálogo inicial e os temas claro e escuro.
+Coleção de ferramentas gratuitas para o dia a dia. O cronômetro roda no navegador, registra voltas e recupera a sessão ao recarregar a página. A interface acompanha o tema do sistema e permite escolher entre claro e escuro.
 
 A base usa Vue 3, TypeScript, Vite, Vue Router, Bulma e Lucide Vue. Os testes usam Vitest e Playwright. Os requisitos e o escopo de cada fase estão na [especificação](docs/spec.md).
 
@@ -22,12 +22,19 @@ npm run dev
 | `npm run format:check` | Confere a formatação.                                  |
 | `npm run format`       | Aplica a formatação.                                   |
 | `npm run test:unit`    | Executa os testes unitários.                           |
-| `npm run test:e2e`     | Gera o build e testa a navegação em Chromium.          |
+| `npm run test:e2e`     | Gera o build e testa os fluxos principais em Chromium. |
 | `npm run build`        | Verifica os tipos e gera o site estático em `dist/`.   |
 | `npm run preview`      | Serve localmente um build existente.                   |
 
 Antes da primeira execução dos testes E2E, instale o navegador com `npx playwright install chromium`.
 Em Linux, se também precisar instalar as dependências de sistema do navegador, use `npx playwright install --with-deps chromium`.
+
+## Limitações do cronômetro
+
+- O tempo decorrido depende do relógio do dispositivo. Ajustes bruscos no relógio podem afetar a contagem. Os centésimos representam a resolução do visor.
+- A sessão é salva no armazenamento local do navegador. Se ele estiver indisponível, o cronômetro continua funcionando enquanto a aplicação está aberta, mas a recuperação após recarregar ou fechar a página pode falhar.
+- A sessão é compartilhada por origem. Ações simultâneas em várias abas podem sobrescrever o estado salvo.
+- A tela cheia depende do suporte e da permissão do navegador.
 
 ## Contribuição
 

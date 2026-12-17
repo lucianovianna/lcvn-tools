@@ -40,7 +40,7 @@ export function useStopwatch() {
   function commit(next: StopwatchState) {
     if (state.value === next) return
     state.value = next
-    canPersist.value = saveStopwatch(getStorage, next)
+    canPersist.value = restored.canPersist && saveStopwatch(getStorage, next)
     redraw()
   }
 

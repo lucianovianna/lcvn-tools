@@ -19,7 +19,9 @@ test('opens the stopwatch from the catalog and returns home by keyboard', async 
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Iniciar' })).toBeFocused()
   await page.keyboard.press('Tab')
-  if (await page.getByRole('button', { name: 'Tela cheia', exact: true }).count()) {
+  if (
+    await page.getByRole('button', { name: 'Tela cheia', exact: true }).count()
+  ) {
     await page.keyboard.press('Tab')
   }
   await expect(
