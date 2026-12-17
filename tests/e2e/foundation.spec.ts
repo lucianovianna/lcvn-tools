@@ -17,6 +17,11 @@ test('opens the stopwatch from the catalog and returns home by keyboard', async 
   await expect(page.getByRole('heading', { name: 'Cronômetro' })).toBeVisible()
   await expect(page.getByRole('main')).toBeFocused()
   await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Iniciar' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  if (await page.getByRole('button', { name: 'Tela cheia', exact: true }).count()) {
+    await page.keyboard.press('Tab')
+  }
   await expect(
     page.getByRole('link', { name: 'Voltar ao início' }),
   ).toBeFocused()
