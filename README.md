@@ -36,6 +36,10 @@ Em Linux, se também precisar instalar as dependências de sistema do navegador,
 - A sessão é compartilhada por origem. Ações simultâneas em várias abas podem sobrescrever o estado salvo.
 - A tela cheia depende do suporte e da permissão do navegador.
 
+## Publicação
+
+Publicação prevista no Cloudflare Pages em `tools.lcvnlabs.com.br`.
+
 ## Contribuição
 
 Consulte a especificação, mantenha as mudanças no escopo da fase em andamento e rode as verificações locais relevantes antes de enviar alterações.
