@@ -1,0 +1,80 @@
+:root {
+  --bulma-primary-h: 168deg;
+  --bulma-primary-s: 75%;
+  --bulma-primary-l: 36%;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: min(100% - 2rem, 64rem);
+  margin-inline: auto;
+}
+
+.app-header {
+  border-block-end: 1px solid var(--bulma-border);
+}
+
+.app-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+
+.app-brand {
+  color: var(--bulma-text-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.app-main {
+  flex: 1;
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+}
+
+.app-footer {
+  border-block-start: 1px solid var(--bulma-border);
+  padding-block: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.tool-card {
+  display: block;
+  max-width: 24rem;
+  border: 1px solid var(--bulma-border);
+  color: var(--bulma-text);
+}
+
+.tool-card:hover {
+  border-color: var(--bulma-primary);
+  color: var(--bulma-text);
+}
+
+.tool-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 1.25rem;
+}
+
+.tool-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: var(--bulma-primary-soft);
+  color: var(--bulma-primary-soft-invert);
+}
+
+.app-layout :is(a, button):focus-visible {
+  outline: 2px solid var(--bulma-text-strong);
+  outline-offset: 4px;
+}
