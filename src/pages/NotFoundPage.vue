@@ -3,5 +3,4 @@
   <p class="mb-5">
     O endereço informado não corresponde a uma página do LCVN Tools.
   </p>
-  <RouterLink class="button is-primary" to="/">Voltar ao início</RouterLink>
 </template>

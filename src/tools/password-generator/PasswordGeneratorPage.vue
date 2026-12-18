@@ -154,8 +154,6 @@ async function copy() {
     </button>
     <p class="help mt-2" role="status">{{ status }}</p>
   </section>
-
-  <RouterLink class="is-inline-block mt-5" to="/">Voltar ao início</RouterLink>
 </template>
 
 <style scoped>

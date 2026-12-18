@@ -131,7 +131,7 @@ O catálogo centralizado deve conter identificador, nome, descrição, categoria
 ### 4.1 Layout compartilhado
 
 - Cabeçalho com a marca LCVN Tools (link para início) e controle de tema.
-- Área principal com largura confortável para leitura e uso no desktop.
+- Área principal com largura confortável para leitura e uso no desktop. Fora da home, oferecer uma seta no canto superior esquerdo com o rótulo acessível **Voltar ao início**.
 - Rodapé discreto com referência a LCVN Labs e ao repositório quando publicado.
 - Usar ícones Lucide com nomes acessíveis; evitar ícones como único indicador quando seu significado não for claro.
 - Usar uma paleta neutra com uma cor de destaque própria; manter proporções, cores e espaçamentos consistentes.
