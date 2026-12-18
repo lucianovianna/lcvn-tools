@@ -139,7 +139,7 @@ O catálogo centralizado deve conter identificador, nome, descrição, categoria
 ### 4.2 Página inicial
 
 - Apresentação curta do produto.
-- Catálogo com um card de cronômetro, contendo título, descrição curta e acesso à ferramenta.
+- Catálogo centralizado, com cards compactos que exibem o ícone e o nome de cada ferramenta e dão acesso direto à sua página. O botão de ajuda abre um diálogo com a descrição da ferramenta.
 - Sem busca, seções vazias, anúncios ou promessas de ferramentas que ainda não existem.
 
 ### 4.3 Página de cronômetro
