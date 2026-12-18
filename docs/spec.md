@@ -341,7 +341,7 @@ Adicionar ferramentas conforme necessidade:
 3. JSON Formatter.
 4. Timestamp Converter.
 5. UUID Generator.
-6. Pomodoro.
+6. [Pomodoro](pomodoro.md).
 
 Cada ferramenta será objeto de uma spec curta própria. Para o gerador de senhas, exigir geração criptograficamente segura no navegador, sem envio, persistência ou registro das senhas; definir os detalhes na respectiva spec.
 
