@@ -1,4 +1,4 @@
-import { Hourglass, Timer, TimerReset } from '@lucide/vue'
+import { Hourglass, KeyRound, Timer, TimerReset } from '@lucide/vue'
 
 export const tools = [
   {
@@ -24,5 +24,13 @@ export const tools = [
     category: 'Tempo',
     icon: TimerReset,
     route: '/pomodoro',
+  },
+  {
+    id: 'password-generator',
+    name: 'Gerador de senhas',
+    description: 'Crie senhas aleatórias no seu navegador.',
+    category: 'Segurança',
+    icon: KeyRound,
+    route: '/gerador-de-senhas',
   },
 ] as const
