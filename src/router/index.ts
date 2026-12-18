@@ -3,7 +3,7 @@ import { tools } from '../config/tools'
 import HomePage from '../pages/HomePage.vue'
 import NotFoundPage from '../pages/NotFoundPage.vue'
 
-const [stopwatch] = tools
+const [stopwatch, timer] = tools
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -13,6 +13,11 @@ export const router = createRouter({
       path: stopwatch.route,
       component: () => import('../tools/stopwatch/StopwatchPage.vue'),
       meta: { title: stopwatch.name },
+    },
+    {
+      path: timer.route,
+      component: () => import('../tools/timer/TimerPage.vue'),
+      meta: { title: timer.name },
     },
     {
       path: '/:pathMatch(.*)*',
