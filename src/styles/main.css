@@ -45,6 +45,13 @@
   font-size: 0.875rem;
 }
 
+.tool-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  max-width: 49rem;
+}
+
 .tool-card {
   display: block;
   max-width: 24rem;
