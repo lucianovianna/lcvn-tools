@@ -336,7 +336,7 @@ Não comprar serviços, alterar DNS ou publicar sem autorização e acesso efeti
 
 Adicionar ferramentas conforme necessidade:
 
-1. Gerador de senhas (primeira ferramenta pós-MVP).
+1. [Gerador de senhas](gerador-de-senhas.md) (primeira ferramenta pós-MVP).
 2. [Temporizador](temporizador.md).
 3. JSON Formatter.
 4. Timestamp Converter.
