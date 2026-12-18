@@ -160,7 +160,7 @@ O catálogo centralizado deve conter identificador, nome, descrição, categoria
 | RF-02 | Pausar | Congelar o tempo decorrido e preservar as voltas. |
 | RF-03 | Continuar | Prosseguir do tempo acumulado sem incluir o intervalo pausado. |
 | RF-04 | Zerar | Parar a sessão, limpar as voltas e retornar ao estado inicial, mesmo durante a contagem. |
-| RF-05 | Visor | Exibir horas, minutos, segundos e centésimos no formato `HH:MM:SS.cc`. Não reiniciar após 24 horas. |
+| RF-05 | Visor | Exibir horas, minutos e segundos no formato `HH:MM:SS`, inclusive nas voltas. Não reiniciar após 24 horas. |
 | RF-06 | Voltas | Registrar apenas durante a execução. Capturar tempo acumulado e duração desde a última volta (ou desde o início). Numerar sequencialmente. Exibir as mais recentes primeiro. |
 | RF-07 | Aba em segundo plano | Ao retornar à aba, o valor deve refletir todo o tempo transcorrido durante a execução, independentemente da frequência das atualizações visuais. |
 | RF-08 | Persistência | Restaurar estado, tempo acumulado, início do segmento ativo e voltas após recarga ou reabertura no mesmo navegador/origem, desde que o armazenamento permaneça disponível. |
@@ -224,7 +224,7 @@ Regras de transição:
 4. Zerar: restaurar o estado inicial, acumulado zero, início nulo e lista vazia.
 5. Volta: capturar um único timestamp; total igual ao tempo decorrido naquele instante, split igual ao total menos o total da volta anterior; na primeira volta, o split é igual ao próprio total.
 
-Deduzir centésimos por truncamento, não por arredondamento. Horas têm no mínimo dois dígitos e podem crescer além de 24 e 99.
+Truncar a exibição em segundos inteiros. Manter o cálculo e o armazenamento em milissegundos. Horas têm no mínimo dois dígitos e podem crescer além de 24 e 99.
 
 ### 6.2 Atualização do visor
 
@@ -250,9 +250,9 @@ Deduzir centésimos por truncamento, não por arredondamento. Horas têm no mín
 
 | ID | Requisito |
 |---|---|
-| RNF-01 | A precisão de cálculo decorre dos timestamps; atrasos do loop de desenho não devem acumular erro temporal. A resolução visual de centésimos não garante precisão física de 10 ms. |
+| RNF-01 | A precisão de cálculo decorre dos timestamps. Atrasos na atualização do visor não devem acumular erro temporal. |
 | RNF-02 | A interface deve ser utilizável em desktop e celular, incluindo largura de 320 px sem overflow horizontal. |
-| RNF-03 | Usar elementos HTML semânticos, foco visível, contraste suficiente e rótulos acessíveis. Não anunciar cada centésimo a leitores de tela. |
+| RNF-03 | Usar elementos HTML semânticos, foco visível, contraste suficiente e rótulos acessíveis. Evitar anúncios a cada atualização do visor em leitores de tela. |
 | RNF-04 | Operar sem API própria, sem requisições para contabilizar tempo e sem fontes/CDNs externas obrigatórias em runtime. |
 | RNF-05 | Não deixar listeners, timers ou loops de renderização ativos após a desmontagem da página. |
 | RNF-06 | Compatibilidade alvo: versões estáveis atuais de Chrome/Chromium, Firefox e Safari; recursos opcionais devem degradar com segurança. |
@@ -266,7 +266,7 @@ Criar testes determinísticos com relógio injetável ou timestamps definidos ex
 
 | ID | Cenário | Resultado esperado |
 |---|---|---|
-| CA-01 | Iniciar em t=0 e consultar em t=2500 ms | Tempo de 2500 ms, exibido como `00:00:02.50`. |
+| CA-01 | Iniciar em t=0 e consultar em t=2500 ms | Tempo de 2500 ms, exibido como `00:00:02`. |
 | CA-02 | Iniciar, executar 5 s, pausar 20 s, continuar e executar mais 3 s | Tempo final de 8 s. |
 | CA-03 | Consultar após 60 s sem realizar atualizações intermediárias | Tempo de 60 s, não zero ou um único tick. |
 | CA-04 | Registrar volta em 4 s e outra em 11 s | Totais 4 s e 11 s; splits 4 s e 7 s. |

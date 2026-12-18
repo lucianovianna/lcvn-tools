@@ -16,7 +16,7 @@ test('starts, pauses, resumes, records newest laps first and resets at 320 px', 
   const lap = page.getByRole('button', { name: 'Volta', exact: true })
   const reset = page.getByRole('button', { name: 'Zerar' })
 
-  await expect(elapsed).toHaveText('00:00:00.00')
+  await expect(elapsed).toHaveText('00:00:00')
   await expect(lap).toBeDisabled()
   await expect(reset).toBeDisabled()
   await page.getByRole('button', { name: 'Iniciar' }).click()
@@ -26,7 +26,7 @@ test('starts, pauses, resumes, records newest laps first and resets at 320 px', 
   await page.clock.setFixedTime(initialTime + 5000)
   await page.getByRole('button', { name: 'Pausar' }).click()
   await expect(lap).toBeDisabled()
-  await expect(elapsed).toHaveText('00:00:05.00')
+  await expect(elapsed).toHaveText('00:00:05')
 
   await page.clock.setFixedTime(initialTime + 25_000)
   await page.getByRole('button', { name: 'Continuar' }).click()
@@ -36,20 +36,20 @@ test('starts, pauses, resumes, records newest laps first and resets at 320 px', 
   const rows = page.getByRole('table', { name: 'Voltas' }).locator('tbody tr')
   await expect(rows.nth(0).getByRole('rowheader')).toHaveText('2')
   await expect(rows.nth(0).getByRole('cell')).toHaveText([
-    '00:00:07.00',
-    '00:00:11.00',
+    '00:00:07',
+    '00:00:11',
   ])
   await expect(rows.nth(1).getByRole('rowheader')).toHaveText('1')
   await expect(rows.nth(1).getByRole('cell')).toHaveText([
-    '00:00:04.00',
-    '00:00:04.00',
+    '00:00:04',
+    '00:00:04',
   ])
   expect(
     await page.locator('html').evaluate((html) => html.scrollWidth),
   ).toBeLessThanOrEqual(320)
 
   await reset.click()
-  await expect(elapsed).toHaveText('00:00:00.00')
+  await expect(elapsed).toHaveText('00:00:00')
   await expect(page.getByRole('table', { name: 'Voltas' })).toHaveCount(0)
   await expect(reset).toBeDisabled()
 })
@@ -65,24 +65,24 @@ test('restores a running session after reload and route changes, and preserves a
   await page.clock.setFixedTime(initialTime + 30_000)
   await page.reload()
   const elapsed = page.getByTestId('elapsed')
-  await expect(elapsed).toHaveText('00:00:30.00')
+  await expect(elapsed).toHaveText('00:00:30')
   await expect(page.getByRole('rowheader', { name: '1' })).toBeVisible()
 
   await page.getByRole('link', { name: 'Voltar ao início' }).click()
   await page.clock.setFixedTime(initialTime + 40_000)
   await page.getByRole('link', { name: /Cronômetro/ }).click()
-  await expect(elapsed).toHaveText('00:00:40.00')
+  await expect(elapsed).toHaveText('00:00:40')
 
   await page.getByRole('button', { name: 'Pausar' }).click()
   await page.clock.setFixedTime(initialTime + 70_000)
   await page.reload()
-  await expect(elapsed).toHaveText('00:00:40.00')
+  await expect(elapsed).toHaveText('00:00:40')
   await expect(page.getByRole('button', { name: 'Continuar' })).toBeVisible()
   await expect(page.getByRole('rowheader', { name: '1' })).toBeVisible()
 
   await page.getByRole('button', { name: 'Zerar' }).click()
   await page.reload()
-  await expect(elapsed).toHaveText('00:00:00.00')
+  await expect(elapsed).toHaveText('00:00:00')
   await expect(page.getByRole('table', { name: 'Voltas' })).toHaveCount(0)
 })
 
@@ -113,7 +113,7 @@ test('recalculates when the tab returns without writing on animation frames', as
     document.dispatchEvent(new Event('visibilitychange'))
   })
 
-  await expect(page.getByTestId('elapsed')).toHaveText('00:01:00.00')
+  await expect(page.getByTestId('elapsed')).toHaveText('00:01:00')
   expect(
     await page.evaluate((key) => localStorage.getItem(key), storageKey),
   ).toBe(saved)
@@ -184,7 +184,7 @@ for (const method of ['getItem', 'setItem']) {
     await page.clock.setFixedTime(initialTime + 2500)
     await page.getByRole('link', { name: 'Voltar ao início' }).click()
     await page.getByRole('link', { name: /Cronômetro/ }).click()
-    await expect(page.getByTestId('elapsed')).toHaveText('00:00:02.50')
+    await expect(page.getByTestId('elapsed')).toHaveText('00:00:02')
   })
 }
 
