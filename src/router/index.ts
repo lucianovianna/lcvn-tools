@@ -3,7 +3,7 @@ import { tools } from '../config/tools'
 import HomePage from '../pages/HomePage.vue'
 import NotFoundPage from '../pages/NotFoundPage.vue'
 
-const [stopwatch, timer] = tools
+const [stopwatch, timer, pomodoro] = tools
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -18,6 +18,11 @@ export const router = createRouter({
       path: timer.route,
       component: () => import('../tools/timer/TimerPage.vue'),
       meta: { title: timer.name },
+    },
+    {
+      path: pomodoro.route,
+      component: () => import('../tools/pomodoro/PomodoroPage.vue'),
+      meta: { title: pomodoro.name },
     },
     {
       path: '/:pathMatch(.*)*',
