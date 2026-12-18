@@ -336,12 +336,12 @@ Não comprar serviços, alterar DNS ou publicar sem autorização e acesso efeti
 
 Adicionar ferramentas conforme necessidade:
 
-1. Gerador de senhas (primeira ferramenta pós-MVP).
+1. [Gerador de senhas](gerador-de-senhas.md) (primeira ferramenta pós-MVP).
 2. [Temporizador](temporizador.md).
 3. JSON Formatter.
 4. Timestamp Converter.
 5. UUID Generator.
-6. Pomodoro.
+6. [Pomodoro](pomodoro.md).
 
 Cada ferramenta será objeto de uma spec curta própria. Para o gerador de senhas, exigir geração criptograficamente segura no navegador, sem envio, persistência ou registro das senhas; definir os detalhes na respectiva spec.
 
