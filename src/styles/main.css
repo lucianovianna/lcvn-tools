@@ -85,3 +85,12 @@
   outline: 2px solid var(--bulma-text-strong);
   outline-offset: 4px;
 }
+
+.countdown-display {
+  color: var(--bulma-text-strong);
+  font-size: clamp(1.875rem, 9vw, 4.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}

@@ -4,7 +4,7 @@ import type { TimerState } from './timer'
 const key = 'lcvn-tools:timer:v1'
 type GetStorage = () => Pick<Storage, 'getItem' | 'setItem'>
 
-function isTimerState(state: unknown): state is TimerState {
+export function isTimerState(state: unknown): state is TimerState {
   if (!state || typeof state !== 'object') return false
   const { version, status, durationMs, deadlineMs, remainingMs } =
     state as Record<string, unknown>

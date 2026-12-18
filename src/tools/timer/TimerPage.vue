@@ -50,7 +50,7 @@ function runPrimary() {
 <template>
   <section class="timer" aria-labelledby="timer-title">
     <h1 id="timer-title" class="title is-2">Temporizador</h1>
-    <p class="timer-display">
+    <p class="countdown-display">
       <span class="is-sr-only">Tempo restante</span>
       <span data-testid="timer-remaining">{{ display }}</span>
     </p>
@@ -127,15 +127,6 @@ function runPrimary() {
   max-width: 30rem;
   margin-inline: auto;
   text-align: center;
-}
-
-.timer-display {
-  color: var(--bulma-text-strong);
-  font-size: clamp(1.875rem, 9vw, 4.25rem);
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
 }
 
 .timer-fields {

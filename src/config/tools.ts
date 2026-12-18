@@ -1,4 +1,4 @@
-import { Hourglass, Timer } from '@lucide/vue'
+import { Hourglass, Timer, TimerReset } from '@lucide/vue'
 
 export const tools = [
   {
@@ -16,5 +16,13 @@ export const tools = [
     category: 'Tempo',
     icon: Hourglass,
     route: '/temporizador',
+  },
+  {
+    id: 'pomodoro',
+    name: 'Pomodoro',
+    description: 'Alterne períodos de foco e descanso.',
+    category: 'Tempo',
+    icon: TimerReset,
+    route: '/pomodoro',
   },
 ] as const
