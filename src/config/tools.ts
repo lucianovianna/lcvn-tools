@@ -4,7 +4,8 @@ export const tools = [
   {
     id: 'stopwatch',
     name: 'Cronômetro',
-    description: 'Meça o tempo decorrido de uma atividade.',
+    description:
+      'Meça o tempo decorrido de uma atividade. Você pode pausar, continuar, zerar e registrar voltas para comparar a duração de cada trecho com o tempo total. A contagem e as voltas são recuperadas ao recarregar se o armazenamento local estiver disponível.',
     category: 'Tempo',
     icon: Timer,
     route: '/cronometro',
@@ -12,7 +13,8 @@ export const tools = [
   {
     id: 'timer',
     name: 'Temporizador',
-    description: 'Defina uma duração e acompanhe o tempo restante.',
+    description:
+      'Defina uma contagem regressiva em horas, minutos e segundos, de 1 segundo a 99 horas, 59 minutos e 59 segundos. Pause e continue de onde parou ou volte à duração inicial com Zerar. Ao chegar a zero, o visor exibe “Tempo esgotado”.',
     category: 'Tempo',
     icon: Hourglass,
     route: '/temporizador',
@@ -20,7 +22,8 @@ export const tools = [
   {
     id: 'pomodoro',
     name: 'Pomodoro',
-    description: 'Alterne períodos de foco e descanso.',
+    description:
+      'Organize seu tempo em ciclos de quatro períodos de foco de 25 minutos. Faça uma pausa de 5 minutos após cada um dos três primeiros períodos e de 15 minutos após o quarto. Acompanhe quantos períodos concluiu e escolha quando iniciar a próxima etapa.',
     category: 'Tempo',
     icon: TimerReset,
     route: '/pomodoro',
@@ -28,7 +31,8 @@ export const tools = [
   {
     id: 'password-generator',
     name: 'Gerador de senhas',
-    description: 'Crie senhas aleatórias no seu navegador.',
+    description:
+      'Gere uma senha de 8 a 128 caracteres. Escolha quais grupos incluir, como maiúsculas, minúsculas, números e símbolos, e copie a senha quando quiser usá-la. A geração acontece no seu navegador, e o resultado é descartado ao alterar as opções, sair da ferramenta ou recarregar.',
     category: 'Segurança',
     icon: KeyRound,
     route: '/gerador-de-senhas',

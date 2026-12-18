@@ -12,7 +12,7 @@ const start = (nowMs = 0) => toggleStopwatch(resetStopwatch(), nowMs)
 it('derives the elapsed time from timestamps without intermediate updates', () => {
   const running = start()
   expect(elapsedTime(running, 2500)).toBe(2500)
-  expect(formatElapsedTime(elapsedTime(running, 2500))).toBe('00:00:02.50')
+  expect(formatElapsedTime(elapsedTime(running, 2500))).toBe('00:00:02')
   expect(elapsedTime(running, 60_000)).toBe(60_000)
 })
 
@@ -50,9 +50,9 @@ it('creates a new zeroed session with no laps', () => {
 })
 
 it.each([
-  [2599, '00:00:02.59'],
-  [90_000_000, '25:00:00.00'],
-  [360_000_000, '100:00:00.00'],
+  [2599, '00:00:02'],
+  [90_000_000, '25:00:00'],
+  [360_000_000, '100:00:00'],
 ])('formats %i ms as %s', (milliseconds, formatted) => {
   expect(formatElapsedTime(milliseconds)).toBe(formatted)
 })

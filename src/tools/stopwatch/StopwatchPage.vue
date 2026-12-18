@@ -170,8 +170,6 @@ onUnmounted(() => {
       </tbody>
     </table>
   </section>
-
-  <RouterLink class="is-inline-block mt-5" to="/">Voltar ao início</RouterLink>
 </template>
 
 <style scoped>

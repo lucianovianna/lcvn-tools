@@ -31,7 +31,7 @@ Em Linux, se também precisar instalar as dependências de sistema do navegador,
 
 ## Limitações do cronômetro
 
-- O tempo decorrido depende do relógio do dispositivo. Ajustes bruscos no relógio podem afetar a contagem. Os centésimos representam a resolução do visor.
+- O tempo decorrido depende do relógio do dispositivo. Ajustes bruscos no relógio podem afetar a contagem. O visor mostra segundos inteiros, e a contagem usa milissegundos.
 - A sessão é salva no armazenamento local do navegador. Se ele estiver indisponível, o cronômetro continua funcionando enquanto a aplicação está aberta, mas a recuperação após recarregar ou fechar a página pode falhar.
 - A sessão é compartilhada por origem. Ações simultâneas em várias abas podem sobrescrever o estado salvo.
 - A tela cheia depende do suporte e da permissão do navegador.

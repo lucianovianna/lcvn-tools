@@ -73,7 +73,6 @@ const primary = computed(() => {
       fechar a página não é garantida.
     </p>
   </section>
-  <RouterLink class="is-inline-block mt-5" to="/">Voltar ao início</RouterLink>
 </template>
 
 <style scoped>

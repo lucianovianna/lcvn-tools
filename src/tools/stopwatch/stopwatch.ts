@@ -63,12 +63,10 @@ export function recordLap(
 }
 
 export function formatElapsedTime(elapsedMs: number): string {
-  const centiseconds = Math.floor(elapsedMs / 10) % 100
   const seconds = Math.floor(elapsedMs / 1000) % 60
   const minutes = Math.floor(elapsedMs / 60_000) % 60
   const hours = Math.floor(elapsedMs / 3_600_000)
-  const parts = [hours, minutes, seconds, centiseconds].map((part) =>
-    String(part).padStart(2, '0'),
-  )
-  return `${parts[0]}:${parts[1]}:${parts[2]}.${parts[3]}`
+  return [hours, minutes, seconds]
+    .map((part) => String(part).padStart(2, '0'))
+    .join(':')
 }
