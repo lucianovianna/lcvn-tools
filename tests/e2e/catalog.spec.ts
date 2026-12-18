@@ -12,7 +12,7 @@ test('opens help for the selected tool and restores keyboard focus upon closing'
   const dialog = page.getByRole('dialog', { name: 'Pomodoro' })
   await expect(dialog).toBeVisible()
   await expect(dialog).toHaveAccessibleDescription(
-    'Alterne períodos de foco e descanso.',
+    /quatro períodos de foco de 25 minutos.*pausa de 5 minutos.*15 minutos após o quarto/,
   )
   await expect(dialog.getByRole('button', { name: 'Fechar' })).toBeFocused()
   await page.keyboard.press('Escape')
@@ -23,10 +23,21 @@ test('opens help for the selected tool and restores keyboard focus upon closing'
   await page.getByRole('button', { name: 'Sobre Temporizador' }).click()
   const timerHelp = page.getByRole('dialog', { name: 'Temporizador' })
   await expect(timerHelp).toHaveAccessibleDescription(
-    'Defina uma duração e acompanhe o tempo restante.',
+    /contagem regressiva em horas, minutos e segundos.*Tempo esgotado/,
   )
   await timerHelp.getByRole('button', { name: 'Fechar' }).click()
   await expect(timerHelp).toHaveCount(0)
+
+  for (const [name, description] of [
+    ['Cronômetro', /pausar, continuar, zerar e registrar voltas/],
+    ['Gerador de senhas', /8 a 128 caracteres.*copie a senha/],
+  ] as const) {
+    await page.getByRole('button', { name: 'Sobre ' + name }).click()
+    const help = page.getByRole('dialog', { name })
+    await expect(help).toHaveAccessibleDescription(description)
+    await help.getByRole('button', { name: 'Fechar' }).click()
+  }
+
   await page.getByRole('link', { name: 'Temporizador' }).click()
   await expect(page).toHaveURL('/temporizador')
 })
