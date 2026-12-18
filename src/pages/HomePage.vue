@@ -25,7 +25,7 @@ async function showHelp(tool: (typeof tools)[number]) {
         <span class="tool-card-icon" aria-hidden="true">
           <component :is="tool.icon" :size="20" />
         </span>
-        <h2 class="title is-6">{{ tool.name }}</h2>
+        <h2 class="title tool-card-title">{{ tool.name }}</h2>
       </RouterLink>
       <button
         type="button"
